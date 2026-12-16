@@ -1103,7 +1103,7 @@ app.get('/api/observar-importes', (req, res) => {
 
             // CONDICIONES DE ANOMALIAS PARA OBSERVAR (SÓLO IMPORTES)
             const dTrab = parseFloat(row.D_TRAB);
-            const condicionSueldoMano = !isNaN(sueldoMano) && !isNaN(dTrab) && dTrab > 15 && (sueldoMano < 50000.00 || sueldoMano > 5000000.00);
+            const condicionSueldoMano = !isNaN(sueldoMano) && !isNaN(dTrab) && dTrab > 15 && (sueldoMano < 50000.00 || sueldoMano > 6000000.00);
             const condicionLey7991 = !isNaN(liquidoLey7991) && liquidoLey7991 < 0;
             const condicionApJubObSoc = (!isNaN(apJubPer) && apJubPer < 0) || (!isNaN(obSocPer) && obSocPer < 0);
 

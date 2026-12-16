@@ -93,7 +93,7 @@ Muestra una tabla masiva utilizando *DataTables* con **todos** los registros enc
 #### Observar por Importes
 - Filtra directamente de la base de datos casos que requieren auditoría humana por posibles anomalías e incoherencias financieras.
 - **Filtros Lógicos de Consulta (Un agente aparece si cumple AL MENOS UNA de estas alertas):**
-  1. Sueldo Neto Anómalo: `SUELDO_MANO` (o líquido) es negativo/muy bajo (`< 50000.00`) **O BIEN** desproporcionado (`> 5000000.00`).
+  1. Sueldo Neto Anómalo: `SUELDO_MANO` (o líquido) es negativo/muy bajo (`< 50000.00`) **O BIEN** desproporcionado (`> 6000000.00`).
   2. Ley 7991 en negativo: El saldo del campo `LIQUIDO_LEY7991` tiene un importe negativo (`< 0.00`).
   3. Aportes Jubilatorios en negativo: El importe base (`ApjLabelPer`) es negativo (`< 0.00`).
   4. Obra Social en negativo: El importe base (`ObSocPer`) resulta negativo (`< 0.00`).
@@ -493,6 +493,24 @@ Estas vistas requieren la coexistencia de ambos tipos de archivos para su correc
 - **Control GC No Liquidados**: Identifica novedades huérfanas sin contrapartida en la liquidación mensual.
 - **LD Control de Liq a Efector**: Cruza `AuxLDLiquidacionCodigos.csv` contra `AuxLdNovedades.csv` mediante la clave única y el documento del agente para auditar conceptos liquidados y su envío por parte de los efectores.
 - **Control Residentes de Liquidacion a Novedades**: Realiza cálculos y cruces entre los agentes de planta residentes y sus novedades correspondientes, permitiendo guardar observaciones en `AuxResidentesLiquidacion.csv`.
+
+---
+
+## 6. Documentación Técnica y Administración de Funciones (Desarrolladores)
+El repositorio incluye una carpeta técnica dedicada (`Doc/`) y una herramienta de línea de comandos en Node.js (`scripts/doc-manager.js`) orientada a mantener actualizada la arquitectura del sistema y la especificación reconstruible de sus funciones.
+
+### 6.1 Documentación Técnica Modular (`Doc/`)
+- **`Doc/server.md`:** Documentación técnica integral del archivo `server.js`, cubriendo ficha técnica, objetivo, funcionalidad general, entradas y salidas, arquitectura completa del servidor Express (dependencias, `PORT = 3000`, resolución con `process.cwd()` para compatibilidad con `pkg`, inicialización automática de carpetas y `usuarios.json`, middlewares `static`/`json`/`urlencoded`/`multer`/`requireProgramador`, red local `127.0.0.1`, lectura en streaming, invalidación de caché auxiliar y apagado controlado `/api/shutdown`), tabla sincronizada de funciones internas y listado completo de los 61 endpoints HTTP con enlaces exactos a líneas del código fuente.
+- **`Doc/funciones.md`:** Catálogo técnico detallado de las funciones de nivel superior del backend (iniciando por las 17 funciones de `server.js`). Cada ficha especifica identificación, rango de líneas, firma, tipo, objetivo enlazado a su referencia funcional en `MANUAL_USUARIO.md`, entradas, salidas, dependencias, algoritmo paso a paso para armado/reconstrucción, manejo de errores y ejemplo de uso.
+
+### 6.2 Administrador Automático de Documentación (`scripts/doc-manager.js`)
+Herramienta CLI sin dependencias externas ejecutable desde `package.json` que sincroniza el código fuente con `Doc/funciones.md` y mantiene estable la tabla de funciones en `Doc/server.md` sin sobrescribir las especificaciones redactadas:
+- **`npm run doc:check`:** Audita que firmas, tipos, exportaciones, rangos de líneas y resúmenes en `Doc/funciones.md` y `Doc/server.md` coincidan con el código fuente.
+- **`npm run doc:sync`:** Actualiza automáticamente los metadatos (`META`), el índice general de `Doc/funciones.md` y la tabla de resumen en `Doc/server.md`, agregando fichas borrador para funciones nuevas sin alterar la documentación existente.
+- **`npm run doc:new`:** Crea una nueva ficha técnica en `Doc/funciones.md` (modo interactivo o por parámetros) antes de programar la función.
+- **`npm run doc:scaffold -- <funcion>`:** Genera en consola (o con `--out <ruta>`) el esqueleto JavaScript de la función con bloque JSDoc, firma exacta y pasos lógicos comentados a partir de su especificación en `Doc/funciones.md`.
+- **`npm run doc:spec -- <funcion>`:** Imprime en consola la ficha técnica completa de una función específica para consulta rápida o reconstrucción.
+
 
 
 
